@@ -51,15 +51,14 @@ The canonical site URL is set by `html_baseurl` in `docs/source/conf.py`.
 See [GitHub's custom workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
 for Pages configuration.
 
-### Local runner and pre-push checks
+### Pre-push checks
 
-Both build and deployment jobs require a self-hosted Linux x64 runner with
-the `thinky-local` label; neither job falls back to a GitHub-hosted runner.
-On the development workstation, start the existing rootless Ubuntu runner
-before pushing:
+Both build and deployment jobs run on GitHub-hosted Ubuntu runners
+(`ubuntu-latest`), so a push to `main` publishes the site with nothing to
+start locally. The workflow runs the same checks as below; run them before
+pushing to catch a failure early:
 
 ```bash
-gh-runner start optics-engineering
 python -m sphinx -W --keep-going -b html -d docs/build/doctrees docs/source docs/build/html
 python tools/typeset_svg_math.py --check
 git push origin main
@@ -67,11 +66,9 @@ git push origin main
 
 Activate the documentation virtual environment first, as in the build
 instructions. After a source-directory move, add `-E` to the Sphinx command
-once to discard cached document paths. The runner runs in an isolated,
-one-job container and is replaced between build and deployment. Keep the
-workstation awake and the runner online until both jobs finish; otherwise
-the workflow waits for a matching runner. Check it with `gh-runner status`
-and stop it when no jobs are running with `gh-runner stop optics-engineering`.
+once to discard cached document paths. `typeset_svg_math.py --check` needs
+no LaTeX; only rewriting the illustrations (`--output-dir`) runs `latex` and
+`dvisvgm`.
 
 ## Custom domain
 
