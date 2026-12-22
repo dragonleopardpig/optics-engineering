@@ -159,7 +159,9 @@ footer { display: flex; justify-content: space-between; padding-block: 28px; fon
 }
 
 @media (max-width: 640px) {
-  html { scroll-padding-top: 108px; }
+  /* small screens: the two-row menu scrolls away with the page */
+  html { scroll-padding-top: 0; }
+  .bar { position: static; }
   .nav { flex-wrap: wrap; justify-content: center; gap: 4px; padding-block: 8px; }
   .nav nav { gap: 10px; flex-wrap: wrap; justify-content: center; }
   .nav .pill { padding: 4px 12px; }
