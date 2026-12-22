@@ -1,6 +1,7 @@
 # Optics Engineering
 
-A standalone Sphinx documentation site with a Knowledge Base, Worked Exercise
+The website at <https://optics.engineering/>: the Trident-Optics landing page at
+`/`, and under `/docs/` a Sphinx reference with a Knowledge Base, Worked Exercise
 Solutions, and interactive tools.
 The Manual and Tutorials sections and their image collections are omitted.
 The site builds independently and does not link to the private source repository.
@@ -20,7 +21,8 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r docs/requirements.txt
 python -m sphinx -W --keep-going -b html -d docs/build/doctrees docs/source docs/build/html
-python -m http.server 8000 --directory docs/build/html
+python tools/assemble_site.py docs/build/html docs/build/site
+python -m http.server 8000 --directory docs/build/site
 ```
 
 Open <http://localhost:8000>. Alternatively, run `make -C docs html` after
@@ -33,13 +35,22 @@ site does not require the original simulator checkout or its dependencies.
 The first build needs internet access for the JupyterLite runtime assets;
 the notebook also needs internet access to load its Pyodide kernel/packages.
 
+## Landing page
+
+The page is `site/index.html` with `site/style.css`. Its isometric artwork in
+`site/art/` is original and drawn by `python tools/make_landing_art.py`; change
+the script, not the SVG files. `tools/assemble_site.py` puts the landing page at
+the root and the documentation in `docs/`, and leaves a forwarding page at every
+address the documentation had before it moved.
+
 ## Publish on GitHub Pages
 
 GitHub Pages is configured for this repository with **GitHub Actions** as
 the publishing source. Push changes to `main` or `master` to deploy, or run
 **Actions → Build and deploy documentation** manually.
 
-The workflow builds the site and deploys `docs/build/html`. Pull requests
+The workflow builds the documentation, assembles the site and deploys
+`docs/build/site`. Pull requests
 do not trigger this workflow, so fork contributions do not automatically
 execute on the self-hosted machine. Review their changes before merging.
 The published URL appears in

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trident-Optics · An optical engineering workbench</title>
+<meta name="description" content="Trident-Optics is an optical engineering workbench in Python: imaging traced exactly, then through the CAD assembly it sits in, then as waves.">
+<link rel="canonical" href="https://optics.engineering/">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#1c0f4d">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="top">
+  <header class="nav wrap">
+    <a class="brand" href="./">
+      <img src="assets/logo.svg" alt="" width="44" height="36">
+      <span>optics<b>.engineering</b></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#workbenches">Workbenches</a>
+      <a href="#physics">Physics</a>
+      <a href="#principles">Principles</a>
+      <a class="pill" href="docs/">Docs</a>
+    </nav>
+  </header>
+
+  <main id="main" class="hero wrap">
+    <div class="hero-copy">
+      <h1>Trident<wbr>-Optics</h1>
+      <p class="sub">An optical engineering workbench</p>
+      <p class="lead">Design a camera's imaging path, drop it into its CAD assembly, then follow the light as waves. Fibres, lasers, interferometers, switches and circuits stand on the same foundations.</p>
+      <p class="actions">
+        <a class="button" href="#workbenches">Explore <span aria-hidden="true">▶</span></a>
+        <a class="quiet" href="docs/">Read the docs</a>
+      </p>
+      <p class="status">Written in Python · in private development</p>
+    </div>
+    <picture class="hero-art">
+      <source media="(prefers-reduced-motion: reduce)" srcset="art/hero-still.svg">
+      <img src="art/hero.svg" width="1420" height="990" alt="Isometric optics lab: a camera and lens, a laser breadboard, analysis screens, a splitter chip and detector electronics">
+    </picture>
+  </main>
+</div>
+
+<section id="workbenches" class="section wrap">
+  <h2>One bench, many disciplines</h2>
+  <p class="intro">Each workbench builds parts from their physics, puts them together with anything else, and reads the result back.</p>
+  <ul class="cards">
+    <li>
+      <img src="art/imaging.svg" alt="" width="340" height="380" loading="lazy">
+      <h3>Imaging and lens design</h3>
+      <p>Lens data, merit functions, optimisation and analysis: spot, MTF, distortion and relative illumination.</p>
+    </li>
+    <li>
+      <img src="art/mechanical.svg" alt="" width="340" height="380" loading="lazy">
+      <h3>Mechanics and CAD</h3>
+      <p>STEP import, sketches and parts, optomechanics and hardware, machines assembled from modules, drawings and a bill of materials.</p>
+    </li>
+    <li>
+      <img src="art/fibre.svg" alt="" width="340" height="380" loading="lazy">
+      <h3>Fibres and waveguides</h3>
+      <p>Fibre modes and coupling, planar lightwave circuits, fibre array units and their fabrication packages.</p>
+    </li>
+    <li>
+      <img src="art/coherent.svg" alt="" width="340" height="380" loading="lazy">
+      <h3>Lasers and coherence</h3>
+      <p>Laser sources, resonators and interferometers, with light that adds by amplitude and phase.</p>
+    </li>
+    <li>
+      <img src="art/network.svg" alt="" width="340" height="380" loading="lazy">
+      <h3>Switching and networks</h3>
+      <p>Optical switches and fibre networks built from parts with ports, followed from source to detector.</p>
+    </li>
+    <li>
+      <img src="art/electronics.svg" alt="" width="340" height="380" loading="lazy">
+      <h3>Electronics and vision</h3>
+      <p>Circuit schematics simulated with ngspice, detector front ends, and image processing for the machine's cameras.</p>
+    </li>
+  </ul>
+</section>
+
+<section id="physics" class="band">
+  <div class="section wrap">
+    <h2>Three stages of the same light</h2>
+    <ol class="stages">
+      <li><span>1</span><h3>Imaging</h3><p>The camera's path is traced exactly, surface by surface.</p></li>
+      <li><span>2</span><h3>Non-sequential</h3><p>The same design inside its CAD assembly: ghosts, stray light, split paths and illumination.</p></li>
+      <li><span>3</span><h3>Waves</h3><p>Diffraction, interference and coherence, where rays are no longer enough.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="principles" class="section wrap">
+  <h2>Principles</h2>
+  <ul class="principles">
+    <li><h3>A number to answer to</h3><p>Each physics module is held, in its tests, to a number a book or paper prints.</p></li>
+    <li><h3>Physics or datasheet</h3><p>Build a part the market sells, one a lab makes to order, or one nobody has made yet.</p></li>
+    <li><h3>Read back beside a ruler</h3><p>Results read like a datasheet or a paper, next to an independent check.</p></li>
+    <li><h3>Your parts stay yours</h3><p>Save what you build and reuse it in the next assembly. GPU acceleration where the work calls for it.</p></li>
+  </ul>
+</section>
+
+<section class="band cta">
+  <div class="section wrap">
+    <h2>Start from first principles</h2>
+    <p class="intro">The Optics Engineering reference covers the theory: worked derivations, figures, and interactive notebooks.</p>
+    <p><a class="button" href="docs/">Open the documentation <span aria-hidden="true">▶</span></a></p>
+  </div>
+</section>
+
+<footer class="wrap">
+  <span>optics.engineering</span>
+  <a href="docs/">Docs</a>
+</footer>
+</body>
+</html>

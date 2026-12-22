@@ -42,7 +42,7 @@ html_context = {
 }
 html_show_sphinx = False
 pygments_style = "friendly"
-html_baseurl = "https://optics.engineering/"
+html_baseurl = "https://optics.engineering/docs/"
 html_static_path = ["_static"]
 html_css_files = [
     "modern.css",

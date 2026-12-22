@@ -157,7 +157,7 @@
   <p>A method, a derivation, a result.<br>Learn by solving a real problem.</p>
   <a href="{{ pathto('worked_exercises/thin_lens_image_distance') }}">Try a worked example {{ icon('arrow') }}</a>
 </div>
-<div class="sidebar-bottom"><span class="version-dot"></span> Open reference <span>optics.engineering</span></div>
+<div class="sidebar-bottom"><span class="version-dot"></span> Open reference <span><a href="/" style="color:inherit">optics.engineering</a></span></div>
 {% endblock %}
 
 {% block mobile_nav %}
@@ -169,6 +169,8 @@
 <header class="doc-toolbar">
   <div class="toolbar-breadcrumb"><span>Optics Engineering</span>{{ icon('chevron') }}<span>{{ 'Overview' if pagename == 'index' else title|striptags }}</span></div>
   <div class="toolbar-actions">
+    <a class="toolbar-link" href="/">Trident-Optics {{ icon('arrow') }}</a>
+    <span class="toolbar-divider"></span>
     <a class="toolbar-link" href="{{ pathto('knowledge_base/formula_plotter') }}">Equation plotter {{ icon('arrow') }}</a>
     <span class="toolbar-divider"></span>
     <div class="theme-palette-control" role="group" aria-label="Theme palette">
